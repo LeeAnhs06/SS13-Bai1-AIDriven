@@ -1,0 +1,135 @@
+﻿$ npm test (sau khi thêm test hồi quy, trước khi sửa server/index.js)
+exit=1
+
+> test
+> node --test
+
+Γû╢ Booking API
+  Γ£ö creates a single booking and reflects it in bookings and room availability (38.859ms)
+  Γ£ö rejects invalid booking payloads with 400 (30.2939ms)
+  Γ£ö rejects overlapping bookings in the same room but allows adjacent slots and other rooms (66.4361ms)
+  Γ£ö handles weekly recurring bookings, validation, and partial conflicts (47.3144ms)
+  Γ£ö cancels a booking by status and frees the slot for re-booking (60.7673ms)
+  Γ£ö cancels following occurrences in a weekly series (57.9461ms)
+  Γ£ö returns 404 when cancelling a non-existent booking (16.2137ms)
+  Γ£ö (1) allows cancelling a booking that starts in the future (62.0518ms)
+  Γ£ö (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked (92.5678ms)
+  Γ£ö (3) cancelling following occurrences only cancels unstarted occurrences (63.5832ms)
+  Γ£ö returns 404 when rescheduling a non-existent booking (14.8933ms)
+  Γ£ö rejects invalid time ranges when rescheduling with 400 (76.4061ms)
+  Γ£ö rejects rescheduling a cancelled booking with 409 and keeps original times (78.8872ms)
+  Γ£ö rejects rescheduling a past or ongoing booking with 409 and keeps original times (94.8637ms)
+Γ£ö Booking API (1005.0933ms)
+Γû╢ date helpers
+  Γ£ö formatDateVN converts YYYY-MM-DD to DD/MM/YYYY (0.7147ms)
+  Γ£ö formatDateVN handles empty or non-ISO values gracefully (0.1714ms)
+  Γ£ö addDaysISO adds days across month and year boundaries (0.8702ms)
+  Γ£ö generateWeeklyDates returns weekly ISO dates for the given week count (1.1257ms)
+  Γ£ö isBookingNotStarted checks future date and same-day start time (0.2434ms)
+  Γ£ö isValidTimeRange validates HH:MM format and endTime > startTime (0.2675ms)
+  Γ£ö reads the current time as Vietnam time on any machine (0.3002ms)
+Γ£ö date helpers (5.4374ms)
+Γû╢ Rooms bookedSlots after cancellation
+  Γ£û does not list the slot of a cancelled booking as booked (55.5141ms)
+  Γ£û lists a slot only once after cancelling and re-booking the same time (59.1979ms)
+  Γ£û removes cancelled weekly occurrences from bookedSlots and keeps the remaining ones (47.4993ms)
+Γ£û Rooms bookedSlots after cancellation (366.4868ms)
+Γû╢ Booking API safety
+  Γ£ö answers 400 and stays alive on broken JSON (50.6531ms)
+  Γ£ö rejects a title made of spaces only (4.996ms)
+  Γ£ö rejects a date that does not exist (7.8335ms)
+  Γ£ö rejects a room that does not exist (2.4771ms)
+  Γ£ö moves a booking to a free time (49.2039ms)
+  Γ£ö refuses to move a booking onto another one (55.7518ms)
+Γ£ö Booking API safety (379.2073ms)
+Γä╣ tests 30
+Γä╣ suites 4
+Γä╣ pass 27
+Γä╣ fail 3
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 1098.8795
+
+Γ£û failing tests:
+
+test at tests\rooms-booked-slots.test.js:24:3
+Γ£û does not list the slot of a cancelled booking as booked (55.5141ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     endTime: '10:00',
+  +     startTime: '09:00'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/chung/OneDrive/Desktop/RIkkei/AI-Driven/session13/ex03/app/tests/rooms-booked-slots.test.js:42:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1794:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { startTime: '09:00', endTime: '10:00' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\rooms-booked-slots.test.js:45:3
+Γ£û lists a slot only once after cancelling and re-booking the same time (59.1979ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      {
+        endTime: '15:00',
+        startTime: '14:00'
+      },
+  +   {
+  +     endTime: '15:00',
+  +     startTime: '14:00'
+  +   }
+    ]
+  
+      at TestContext.<anonymous> (file:///C:/Users/chung/OneDrive/Desktop/RIkkei/AI-Driven/session13/ex03/app/tests/rooms-booked-slots.test.js:63:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { startTime: '14:00', endTime: '15:00' }, { startTime: '14:00', endTime: '15:00' } ],
+    expected: [ { startTime: '14:00', endTime: '15:00' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at tests\rooms-booked-slots.test.js:66:3
+Γ£û removes cancelled weekly occurrences from bookedSlots and keeps the remaining ones (47.4993ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     endTime: '10:00',
+  +     startTime: '09:00'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/chung/OneDrive/Desktop/RIkkei/AI-Driven/session13/ex03/app/tests/rooms-booked-slots.test.js:89:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { startTime: '09:00', endTime: '10:00' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+

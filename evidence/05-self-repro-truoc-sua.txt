@@ -1,0 +1,12 @@
+﻿$ node ex03-repro.mjs <bản gốc> 'BẢN GỐC (trước sửa)'
+exit=0
+== T├íi hiß╗çn tr├¬n: Bß║óN Gß╗ÉC (tr╞░ß╗¢c sß╗¡a) ==
+POST /api/bookings (tß║ío lß╗ïch): 201 {"ok":true}
+T├¼m id lß╗ïch vß╗½a tß║ío: 4
+PATCH /cancel: 200 {"ok":true,"id":4,"status":"cancelled","cancelledIds":[4]}
+GET /api/rooms?date=2030-12-20 (sau hß╗ºy) bookedSlots Ph├▓ng Sen: [{"startTime":"09:00","endTime":"10:00"}]
+POST /api/bookings (─æß║╖t lß║íi c├╣ng giß╗¥): 201 {"ok":true}
+GET /api/rooms?date=2030-12-20 (sau ─æß║╖t lß║íi) bookedSlots Ph├▓ng Sen: [{"startTime":"09:00","endTime":"10:00"},{"startTime":"09:00","endTime":"10:00"}]
+GET /api/rooms?date= (ng├áy rß╗ùng): 200 {"id":1,"name":"Ph├▓ng Sen","capacity":6}
+GET /api/rooms?date=2030-02-31 (ng├áy kh├┤ng tß╗ôn tß║íi): 200 bookedSlots=[]
+

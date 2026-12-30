@@ -1,0 +1,4 @@
+﻿37662e2 fix: exclude cancelled bookings from room booked slots
+ server/index.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+

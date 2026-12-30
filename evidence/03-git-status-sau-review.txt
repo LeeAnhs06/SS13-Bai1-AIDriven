@@ -1,0 +1,9 @@
+﻿Thời điểm: sau khi reviewer độc lập báo hoàn tất, trước khi commit test hồi quy.
+Lưu ý: tests/rooms-booked-slots.test.js và evidence/02-reviewer-report.md, evidence/03... là file học viên thêm sau review; reviewer chỉ đọc và báo status trước/sau review chỉ có ?? evidence/.
+$ git status --short
+?? evidence/
+?? tests/rooms-booked-slots.test.js
+
+$ git diff --stat
+
+(trống = không file nào đang được theo dõi bị sửa)

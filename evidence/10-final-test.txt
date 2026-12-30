@@ -1,0 +1,53 @@
+﻿$ npm test (kiểm tra cuối)
+exit=0
+
+> test
+> node --test
+
+Γû╢ Booking API
+  Γ£ö creates a single booking and reflects it in bookings and room availability (62.7251ms)
+  Γ£ö rejects invalid booking payloads with 400 (68.8318ms)
+  Γ£ö rejects overlapping bookings in the same room but allows adjacent slots and other rooms (86.2548ms)
+  Γ£ö handles weekly recurring bookings, validation, and partial conflicts (88.0003ms)
+  Γ£ö cancels a booking by status and frees the slot for re-booking (58.4683ms)
+  Γ£ö cancels following occurrences in a weekly series (40.8358ms)
+  Γ£ö returns 404 when cancelling a non-existent booking (3.7175ms)
+  Γ£ö (1) allows cancelling a booking that starts in the future (58.4125ms)
+  Γ£ö (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked (93.0067ms)
+  Γ£ö (3) cancelling following occurrences only cancels unstarted occurrences (47.4413ms)
+  Γ£ö returns 404 when rescheduling a non-existent booking (3.7222ms)
+  Γ£ö rejects invalid time ranges when rescheduling with 400 (57.5165ms)
+  Γ£ö rejects rescheduling a cancelled booking with 409 and keeps original times (29.3199ms)
+  Γ£ö rejects rescheduling a past or ongoing booking with 409 and keeps original times (96.1545ms)
+Γ£ö Booking API (1427.3022ms)
+Γû╢ date helpers
+  Γ£ö formatDateVN converts YYYY-MM-DD to DD/MM/YYYY (3.5416ms)
+  Γ£ö formatDateVN handles empty or non-ISO values gracefully (0.5666ms)
+  Γ£ö addDaysISO adds days across month and year boundaries (4.203ms)
+  Γ£ö generateWeeklyDates returns weekly ISO dates for the given week count (2.6394ms)
+  Γ£ö isBookingNotStarted checks future date and same-day start time (0.9247ms)
+  Γ£ö isValidTimeRange validates HH:MM format and endTime > startTime (0.9979ms)
+  Γ£ö reads the current time as Vietnam time on any machine (0.5479ms)
+Γ£ö date helpers (20.1455ms)
+Γû╢ Rooms bookedSlots after cancellation
+  Γ£ö does not list the slot of a cancelled booking as booked (66.6463ms)
+  Γ£ö lists a slot only once after cancelling and re-booking the same time (109.5295ms)
+  Γ£ö removes cancelled weekly occurrences from bookedSlots and keeps the remaining ones (92.8066ms)
+Γ£ö Rooms bookedSlots after cancellation (906.7698ms)
+Γû╢ Booking API safety
+  Γ£ö answers 400 and stays alive on broken JSON (92.0942ms)
+  Γ£ö rejects a title made of spaces only (13.0732ms)
+  Γ£ö rejects a date that does not exist (12.0616ms)
+  Γ£ö rejects a room that does not exist (9.2996ms)
+  Γ£ö moves a booking to a free time (49.8521ms)
+  Γ£ö refuses to move a booking onto another one (50.2349ms)
+Γ£ö Booking API safety (889.47ms)
+Γä╣ tests 30
+Γä╣ suites 4
+Γä╣ pass 30
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 1793.9526
+

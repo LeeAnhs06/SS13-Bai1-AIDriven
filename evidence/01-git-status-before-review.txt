@@ -1,0 +1,4 @@
+﻿Thời điểm: trước khi giao review
+$ git status --porcelain
+
+(trống = sạch)
